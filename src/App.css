@@ -1,38 +1,290 @@
-.App {
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.app-layout {
+  display: flex;
+  margin-top: 60px;
+  margin-bottom: 50px;
+}
+
+.app-content {
+  margin-left: 220px; /* Adjust to Sidebar width */
+  padding: 20px;
+  flex: 1;
+}
+
+.app-content.full-width {
+  margin-left: 0;
+}
+
+
+.order-form input,
+.order-form textarea,
+.order-form button {
+  margin: 5px;
+  padding: 8px;
+  width: auto;
+}
+
+.order-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: #f6d59f; /* bakery style */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #5a2d0c;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #5a2d0c;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #b3541e;
+}
+
+
+.hero {
+  background: url("https://source.unsplash.com/1600x600/?bakery,bread") no-repeat center/cover;
+  height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #d2691e; /* chocolate brown */
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: #444; /* darker gray */
+  margin-top: 10px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.hero-btn {
+  background: #5a2d0c;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.hero-btn:hover {
+  background: #b3541e;
+}
+
+.products {
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.product-card {
+  background: #fffaf0;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+  width: 100%;
+  border-radius: 5px;
+}
+
+.product-card h3 {
+  margin: 0.5rem 0;
+  color: #5a2d0c;
+}
+
+.footer {
+  background-color: #f8d7a3;
+  text-align: center;
+  padding: 1rem;
+  color: #5a2d0c;
+  font-size: 0.9rem;      /* Slightly smaller, neat look */
+  border-top: 2px solid #e6b566; /* Optional separator */
+}
+
+
+.sidebar {
+  width: 220px;
+  position: fixed;
+  top: 60px;          /* start below navbar (height = 60px) */
+  bottom: 50px;       /* end above footer (height = 50px) */
+  left: 0;
+  background: linear-gradient(180deg, #f9e0d9, #fceee8);
+  padding: 25px 20px;
+  box-shadow: 3px 0 8px rgba(0, 0, 0, 0.08);
+  overflow-y: auto;   /* scroll if menu is long */
   display: flex;
   flex-direction: column;
-  align-items: center;
+}
+
+.logo {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #b85c38; /* bakery theme */
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  margin: 15px 0;
+}
+
+.sidebar ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.sidebar ul li a:hover {
+  color: #b85c38; /* hover bakery color */
+}
+
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 25px;
+  color: #b85c38;
+}
+
+.contact-section {
+  padding: 60px 20px;
+  background-color: #fffaf5;
+  text-align: center;
+}
+
+.contact-section h2 {
+  font-size: 28px;
+  color: #b85c38;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.contact-container {
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: wrap;
+  max-width: 900px;
+  margin: auto;
 }
 
-.App-link {
-  color: #61dafb;
+.contact-info {
+  text-align: left;
+  flex: 1;
+  min-width: 250px;
+  font-size: 16px;
+  color: #333;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.contact-info p {
+  margin: 12px 0;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #b85c38;
+  box-shadow: 0 0 5px rgba(184, 92, 56, 0.3);
+}
+
+.contact-form button {
+  background-color: #b85c38;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #8c4125;
 }

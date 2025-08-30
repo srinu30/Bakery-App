@@ -1,24 +1,51 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import ProductList from "./components/ProductList";
+import Footer from "./components/Footer";
+import OrderPage from "./components/OrderPage";
+import Contact from "./components/Contact";
+import Sidebar from "./components/Sidebar";
+import "./App.css";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="app">
+        {/* Top Navbar */}
+        <Navbar />
+
+        {/* Layout with Sidebar and Content */}
+        <div className="app-layout">
+          <Sidebar />
+          <div className="app-content">
+            <Routes>
+              {/* Home Page Route */}
+              <Route
+                path="/"
+                element={
+                  <>
+                    <Hero />
+                    <main className="container">
+                      <ProductList />
+                      <Contact />
+                    </main>
+                  </>
+                }
+              />
+              {/* Product List Route */}
+              <Route path="/products" element={<ProductList />} />
+              {/* Order Page Route */}
+              <Route path="/order" element={<OrderPage />} />
+            </Routes>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <Footer />
+      </div>
+    </Router>
   );
 }
 
