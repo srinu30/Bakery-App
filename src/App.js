@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ProductList from "./components/ProductList";
+import AboutUs from "./components/AboutUs";
+import Specials from "./components/Specials";
 import Footer from "./components/Footer";
 import OrderPage from "./components/OrderPage";
 import Contact from "./components/Contact";
@@ -28,7 +30,9 @@ function App() {
                   <>
                     <Hero />
                     <main className="container">
+                      <AboutUs />
                       <ProductList />
+                      <Specials />
                       <Contact />
                     </main>
                   </>

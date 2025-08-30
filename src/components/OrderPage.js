@@ -1,6 +1,9 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom"; // <-- import navigate
 
 function OrderPage() {
+  const navigate = useNavigate(); // <-- initialize navigate
+
   const [formData, setFormData] = useState({
     name: "",
     address: "",
@@ -14,8 +17,17 @@ function OrderPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert(`Order placed successfully!\n\nName: ${formData.name}\nProduct: ${formData.product}\nAddress: ${formData.address}\nPhone: ${formData.phone}`);
+
+    // Show confirmation alert
+    alert(
+      `Order placed successfully!\n\nName: ${formData.name}\nProduct: ${formData.product}\nAddress: ${formData.address}\nPhone: ${formData.phone}`
+    );
+
+    // Reset form
     setFormData({ name: "", address: "", phone: "", product: "" });
+
+    // Navigate to Home page
+    navigate("/"); // <-- redirects to Home
   };
 
   return (
